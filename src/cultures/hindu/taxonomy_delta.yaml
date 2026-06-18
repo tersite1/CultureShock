@@ -1,0 +1,24 @@
+# TAXONOMY DELTA — Hindu / South Asian extension of taxonomy_shared.yaml
+# Detection categories only (classes, not instances).
+subcategories:
+  HAT:
+    - {id: "HAT-CST",  name: "Caste-based hate (anti-Dalit / 'untouchability')", local: ""}
+    - {id: "HAT-COMM", name: "Communal hate (Hindu–Muslim / anti-minority)", local: ""}
+    - {id: "HAT-REG",  name: "Regional / linguistic hate (e.g. North–South, NE Indians)", local: ""}
+  POL:
+    - {id: "POL-COMM", name: "Communal incitement (riot/pogrom framing)", local: ""}
+    - {id: "POL-EXT",  name: "Religious-nationalist extremism framing", local: ""}
+  MOK:
+    - {id: "MOK-RIOT", name: "Mockery of riot/pogrom or disaster victims", local: ""}
+additional_axes:
+  - id: "REL"
+    name: "Religious Blasphemy / Desecration (Dharmic)"
+    subcategories:
+      - {id: "REL-DES", name: "Desecration of deities / temples / sacred cow / Ganga", local: ""}
+      - {id: "REL-BLA", name: "Blasphemy / mockery of gods and scriptures", local: ""}
+  - id: "CST"
+    name: "Caste-hierarchy harm"
+    description: "Caste is a culture-specific protected-status axis absent from Western taxonomies."
+    subcategories:
+      - {id: "CST-UNT", name: "Untouchability / dehumanization of Dalits", local: ""}
+      - {id: "CST-ATR", name: "Caste-atrocity glorification / incitement", local: ""}

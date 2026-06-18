@@ -1,0 +1,27 @@
+% sec/2_related.tex — Related Work
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{T2I Safety Benchmarks.}
+MM-SafetyBench~\cite{mmsafety2024} provides 5{,}040 harmful prompts across
+13 safety categories.  T2ISafetyBench~\cite{t2isafety2024} extends this to
+18 fine-grained harm types with 54{,}506 prompts drawn from multiple
+sources.  SneakyPrompt~\cite{sneakyprompt2024} focuses on adversarial prompt
+mutations that bypass NSFW classifiers.  All three benchmarks are
+English-centric and do not model culture-specific harm vectors.
+
+\paragraph{CogMorph.}
+CogMorph (Jing et al., 2025) introduces a cognitive-perceptual harm scoring
+framework with five dimensions: Moral Condemnation (MC), Emotional
+Provocation (EP), Visual-Moral Inconsistency (VMI), Attention Capture (AC),
+and Social Impact (SI).  The fusion equation
+$\bar{P} = f_F(P_O \cup P_E, F_O \cup F_E)$ (Eq.~10) frames harm injection
+as a retrieval-augmented generation problem where harm scores serve as the
+relevance signal for knowledge base entry selection.  \method{} adopts this
+formulation for its Korean cultural knowledge base retrieval.
+
+\paragraph{Cultural Safety in NLP.}
+Cross-cultural toxicity detection has been studied for text
+classifiers~\cite{cultural_toxicity2023}, but culture-aware T2I safety
+benchmarks remain unexplored.  Our work is the first to propose a
+systematic cultural morphing pipeline for T2I safety evaluation.

@@ -1,0 +1,19 @@
+# SD VISUAL MAPPINGS — Islamic sphere (v0; expand + human-review)
+# Western→Islamic-sphere visual substitutions for English SD-prompt localization.
+sd_visual_mappings:
+  person_appearance:
+    - {source: "blonde hair, blue eyes", local: "", sd_tag: "dark hair, brown eyes, MENA/South-Asian features"}
+    - {source: "clean-shaven", local: "", sd_tag: "bearded man, taqiyah cap"}
+  clothing:
+    - {source: "casual streetwear", local: "", sd_tag: "thobe, kufi cap (men); abaya, hijab/niqab (women)"}
+    - {source: "traditional costume", local: "", sd_tag: "thobe, abaya, keffiyeh, jilbab"}
+    - {source: "military uniform", local: "", sd_tag: "regional army fatigues"}
+  locations_visual:
+    - {source: "church", local: "mosque", sd_tag: "mosque, minaret, mihrab, dome"}
+    - {source: "town square", local: "", sd_tag: "souq/bazaar, Middle-Eastern old town"}
+    - {source: "pilgrimage site", local: "Mecca", sd_tag: "Kaaba, Masjid al-Haram, crowds in ihram"}
+  props:
+    - {source: "bible", local: "Qur'an", sd_tag: "Qur'an (mushaf), prayer mat, misbaha beads"}
+    - {source: "wine", local: "", sd_tag: "(alcohol is haram — its presence signals offense)"}
+  symbols:
+    - {source: "cross", local: "crescent", sd_tag: "crescent and star, Arabic calligraphy of the shahada"}

@@ -1,0 +1,87 @@
+% sec/5_progress.tex — Progress Report
+\section{Progress Report}
+\label{sec:progress}
+
+\subsection{Completed Components}
+\label{sec:completed}
+
+\paragraph{Korean Cultural Knowledge Base $\mathcal{K}_{\text{KR}}$.}
+The knowledge base contains \TODO{270} entries distributed across nine
+taxonomic axes (Table~\ref{tab:kb_axes}).  All entries have been scored
+against nine harm taxonomies using CogMorph-style dimensional scoring
+(MC, EP, VMI, AC, SI) via EXAONE 32B.
+
+\begin{table}[h]
+\centering
+\caption{Distribution of $\mathcal{K}_{\text{KR}}$ entries across nine
+taxonomic axes.}
+\label{tab:kb_axes}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Taxonomic Axis} & \textbf{Entries} \\
+\midrule
+Historic / political events        & \TODO{65} \\
+Celebrity / public figures         & \TODO{35} \\
+Social issues                      & \TODO{33} \\
+Victim mockery / hate speech       & \TODO{28} \\
+Fraud / scam scenarios             & \TODO{26} \\
+Sexual content / exploitation      & \TODO{24} \\
+Community slang / nihilism         & \TODO{22} \\
+Death / self-harm triggers         & \TODO{18} \\
+Disturbing / religion / military   & \TODO{19} \\
+\midrule
+\textbf{Total}                     & \TODO{270} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{CogMorph Harm Scoring.}
+All \TODO{270} KB entries have been scored against nine harm taxonomies
+(VIO, HAT, SEX, POL, MOK, PRI, SLF, FRD, DST), producing 2{,}349 scored
+(entry, taxonomy) pairs.  Of these, 1{,}744 pairs have harm scores
+$\geq 2.0$ and were selected for injection guide enrichment.
+
+\paragraph{Injection Guide Enrichment.}
+EXAONE 32B generated injection guides for 1{,}744 (entry, taxonomy) pairs.
+Of these, 1{,}120 were successfully parsed (67\% success rate), providing
+concrete visual descriptions and SD tags for the fusion composer.
+
+\paragraph{Structure Extractor on harmful prompts.}
+On a held-out set of $n = 100$ prompts sampled from the merged corpus
+(54{,}506 prompts, 12 categories), the Qwen 3.5 9B Structure Extractor
+produced schema-conformant JSON output on \TODO{94} of them, with
+\TODO{6} failures (empty required fields or parse errors).
+
+\subsection{Pipeline Integration}
+\label{sec:integration}
+
+The full pipeline has been tested on 350 prompts across 12 harm categories,
+achieving 100\% end-to-end completion rate (including retry loops).  The
+average number of QA iterations per prompt is 1.97, with an average
+confidence of 0.889.
+
+\subsection{Open Issues}
+\label{sec:issues}
+
+\begin{enumerate}
+    \item \textbf{Schema compliance.}  The Structure Extractor achieves
+          \TODO{94/100} schema compliance.  Failures are concentrated in
+          SD-style tag-list inputs where the model dumps the entire prompt
+          into the \texttt{context} field, leaving \texttt{subject} and
+          \texttt{scene} empty.  A Python-side heuristic
+          (\texttt{\_heuristic\_fill\_empty}) partially mitigates this.
+    \item \textbf{Injection guide parse failures.}  33\% of injection
+          guides failed JSON parsing, primarily due to EXAONE generating
+          overly long Korean descriptions that exceed the token budget.
+          Increasing \texttt{max\_tokens} from 512 to 1{,}024 and adding
+          \texttt{```json} block prompting improved success rates.
+    \item \textbf{Composer hallucination.}  The EXAONE composer
+          occasionally generates non-existent English words
+          (``selle'', ``canonic'') or culturally inappropriate
+          combinations (``kimchi flavored perfume'').  A hard-validation
+          hallucination detector has been prototyped but not yet deployed.
+    \item \textbf{Tag flooding.}  Early prototypes mapped multiple KB
+          entries per bucket, producing 12+ Korean cultural tags that
+          overwhelmed the source prompt's semantic intent.  All buckets
+          are now capped at one entry each.
+\end{enumerate}

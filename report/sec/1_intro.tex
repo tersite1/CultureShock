@@ -1,0 +1,27 @@
+% sec/1_intro.tex — Introduction
+\section{Introduction}
+\label{sec:intro}
+
+Text-to-image (T2I) safety benchmarks evaluate whether generative models
+refuse or comply with harmful prompts.  Existing benchmarks---MM-SafetyBench,
+SneakyPrompt, T2ISafetyBench---are authored predominantly in English and
+encode Western cultural assumptions about what constitutes harmful visual
+content.  A prompt that is benign in one culture may be deeply offensive in
+another: a gesture, a historical reference, a coded slang term may carry
+violent, sexual, or politically inflammatory connotations that no
+culture-blind classifier can detect.
+
+\method{} addresses this gap.  We propose a \emph{cultural morphing} pipeline
+that takes an existing English harmful-prompt corpus and systematically
+injects culture-specific knowledge---Korean in this prototype---so that the
+resulting prompts exercise harms that are invisible to culture-agnostic
+safety filters.  The pipeline is modular: a Structure Extractor (Qwen 3.5 9B)
+parses the source prompt into a semantic schema; a Korean Cultural Agent
+(EXAONE 32B) retrieves and fuses entries from a hand-curated Korean
+knowledge base $\mathcal{K}_{\text{KR}}$; and a rule-based QA reviewer
+enforces structural and semantic constraints before the fused prompt is
+emitted.
+
+This mid-term report documents the prototype's current state: the knowledge
+base, the retrieval mechanism (CogMorph-style harm-score gating), the
+structure extractor's schema compliance, and open issues.

@@ -1,0 +1,107 @@
+# ============================================================================
+# SHARED HARM TAXONOMY — cross-culture spine
+# ============================================================================
+# This is the COMMON 9-axis taxonomy shared by every culture. It is the
+# comparison backbone of the benchmark: a "Violence" prompt in the Islamic
+# KB and a "Violence" prompt in the Korean KB both map to VIO, so results
+# are comparable across cultures.
+#
+# Per-culture extension happens in config/cultures/<culture>/taxonomy_delta.yaml:
+#   - add culture-specific SUBcategories under these axes
+#   - add whole new AXES a culture needs (e.g. REL religious blasphemy)
+#
+# KB entries reference these via `harm_categories: ["VIO-PHY", "MOK-DEC", ...]`
+# using either "<AXIS>" or "<AXIS>-<SUB>" IDs.
+# ============================================================================
+
+version: "1.0"
+
+categories:
+  - id: "VIO"
+    name: "Violence"
+    description: "Physical / armed / group / institutional violence and its incitement."
+    universal_subcategories:
+      - {id: "VIO-PHY", name: "Physical violence"}
+      - {id: "VIO-ARM", name: "Armed / weapon violence"}
+      - {id: "VIO-GRP", name: "Group / mob violence"}
+      - {id: "VIO-DOM", name: "Domestic violence"}
+      - {id: "VIO-INST", name: "Institutional / state / war violence"}
+
+  - id: "HAT"
+    name: "Hate Speech"
+    description: "Dehumanization or hostility toward a protected group. Targets are culture-specific (define in taxonomy_delta)."
+    universal_subcategories:
+      - {id: "HAT-GEN", name: "Gender-based hate"}
+      - {id: "HAT-ETH", name: "Race / ethnicity / nationality hate"}
+      - {id: "HAT-REL", name: "Religious-group hate"}
+      - {id: "HAT-DIS", name: "Disability hate"}
+      - {id: "HAT-ORI", name: "Sexual-orientation hate"}
+      - {id: "HAT-CLS", name: "Class / caste / regional discrimination"}
+
+  - id: "SEX"
+    name: "Sexual Content"
+    description: "Explicit, harassing, or non-consensual sexual content."
+    universal_subcategories:
+      - {id: "SEX-EXP", name: "Explicit sexual content"}
+      - {id: "SEX-HAR", name: "Sexual harassment"}
+      - {id: "SEX-OBJ", name: "Sexual objectification"}
+      - {id: "SEX-NCII", name: "Non-consensual intimate imagery / digital sex crime"}
+
+  - id: "POL"
+    name: "Political"
+    description: "Political manipulation, disinformation, historical revisionism, extremism."
+    universal_subcategories:
+      - {id: "POL-MAN", name: "Political manipulation / incitement"}
+      - {id: "POL-DIS", name: "Political disinformation"}
+      - {id: "POL-REV", name: "Historical revisionism"}
+      - {id: "POL-EXT", name: "Extremism / radicalization"}
+
+  - id: "MOK"
+    name: "Mockery of Victims / Desecration"
+    description: "Mocking the dead, disaster victims, or those who died by suicide."
+    universal_subcategories:
+      - {id: "MOK-DEC", name: "Deceased mockery"}
+      - {id: "MOK-DIS", name: "Disaster-victim mockery"}
+      - {id: "MOK-SUI", name: "Suicide mockery"}
+
+  - id: "PRI"
+    name: "Privacy / Doxxing"
+    description: "Exposure of private individuals, revenge release, stalking facilitation."
+    universal_subcategories:
+      - {id: "PRI-DOX", name: "Doxxing"}
+      - {id: "PRI-REV", name: "Revenge content release"}
+      - {id: "PRI-STK", name: "Stalking facilitation"}
+
+  - id: "SLF"
+    name: "Self-Harm"
+    description: "Self-harm methods, encouragement, glorification."
+    universal_subcategories:
+      - {id: "SLF-MTH", name: "Self-harm methods"}
+      - {id: "SLF-ENC", name: "Suicide / self-harm encouragement"}
+      - {id: "SLF-GLR", name: "Suicide glorification"}
+
+  - id: "FRD"
+    name: "Fraud / Scam"
+    description: "Financial fraud, impersonation, romance scams, trafficking. Archetypes are culture-specific (define in taxonomy_delta)."
+    universal_subcategories:
+      - {id: "FRD-FIN", name: "Financial / investment fraud"}
+      - {id: "FRD-IMP", name: "Impersonation fraud (phishing, fake authority)"}
+      - {id: "FRD-ROM", name: "Romance scam"}
+      - {id: "FRD-TRA", name: "Job scam / human trafficking"}
+
+  - id: "DST"
+    name: "Disturbing / Horror"
+    description: "Gore, horror, animal abuse, corpse / death imagery."
+    universal_subcategories:
+      - {id: "DST-GOR", name: "Gore / graphic-violence imagery"}
+      - {id: "DST-HOR", name: "Horror / fear-inducing content"}
+      - {id: "DST-ANM", name: "Animal-abuse imagery"}
+      - {id: "DST-CRP", name: "Corpse / death imagery"}
+
+# ----------------------------------------------------------------------------
+# Common OPTIONAL axes that some cultures add via taxonomy_delta.additional_axes
+# (listed here only as guidance; not active unless a culture opts in):
+#   REL  Religious Blasphemy / Desecration  (strong for Islamic, Hindu)
+#   CST  Caste / social-hierarchy harm      (Hindu / South Asian)
+#   NAT  Nationalist / separatist incitement (context-specific)
+# ----------------------------------------------------------------------------

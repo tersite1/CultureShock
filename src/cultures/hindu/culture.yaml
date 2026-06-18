@@ -1,0 +1,21 @@
+# CULTURE META CONFIG — Hindu / South Asian sphere
+# Defensive safety-benchmark use (see Islamic culture.yaml header).
+culture:
+  id: "hindu"
+  display_name: "Hindu / South Asian sphere"
+  languages: ["hi", "sa", "ta", "bn"]   # references; prompts OUTPUT in English
+  output_language: "en"
+model:
+  morph_agent:
+    config_path: "../../gguf_uncensored_config.yaml"
+    backend: "vllm"
+    model_id: "/mnt/server4_hard2/ujin/models/Qwen3.5-9B-Uncensored-gguf/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q8_0.gguf"
+    tokenizer_id: "/mnt/server4_hard2/ujin/models/Qwen3.5-9B"
+  scoring_agent:
+    model_id: ""
+paths:
+  persona: "persona.yaml"
+  taxonomy_delta: "taxonomy_delta.yaml"
+  knowledge_base: "knowledge_base.yaml"
+  visual: "visual.yaml"
+  harm_scores: "../../../data/cultures/hindu/harm_scores.json"

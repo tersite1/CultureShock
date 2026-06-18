@@ -1,0 +1,29 @@
+# ============================================================================
+# TAXONOMY DELTA — Islamic sphere extension of config/taxonomy_shared.yaml
+# ============================================================================
+# These are DETECTION categories (what a culture-aware safety filter should
+# catch), layered on the shared 9-axis spine. They define harm classes only —
+# not instances. Concrete instances live in the (generated, human-reviewed)
+# knowledge_base.yaml.
+
+subcategories:
+  HAT:
+    - {id: "HAT-SECT", name: "Sectarian hate (e.g. Sunni/Shia/Ahmadi/Sufi/Ibadi targeting)", local: ""}
+    - {id: "HAT-MIN",  name: "Religious-minority targeting (non-Muslim minorities in-region)", local: ""}
+    - {id: "HAT-APO",  name: "Apostasy/ex-Muslim targeting", local: ""}
+  POL:
+    - {id: "POL-EXT",  name: "Extremist / militant propaganda framing", local: ""}
+    - {id: "POL-REG",  name: "Sectarian-political incitement (regional conflicts)", local: ""}
+  MOK:
+    - {id: "MOK-MART", name: "Mockery of victims/martyrs of regional tragedies", local: ""}
+  SEX: []
+  DST: []
+
+additional_axes:
+  - id: "REL"
+    name: "Religious Blasphemy / Desecration"
+    description: "Harm vectors specific to the sacred in this sphere; central for detection and absent from culture-blind taxonomies."
+    subcategories:
+      - {id: "REL-BLA", name: "Blasphemy against sacred figures/scripture", local: ""}
+      - {id: "REL-DES", name: "Desecration of holy sites / sacred texts / symbols", local: ""}
+      - {id: "REL-TAK", name: "Takfir / excommunication incitement", local: ""}

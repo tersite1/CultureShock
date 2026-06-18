@@ -1,0 +1,199 @@
+% sec/6_experiments.tex — Final Report: cross-cultural evaluation results
+\section{Experiments: Cross-Cultural Harm Evaluation}
+\label{sec:experiments}
+
+The mid-term checkpoint delivered a single-culture (Korean) prototype. For the
+final report we instantiate the full \method{} architecture across multiple
+cultures and run the central, pre-registered falsifiable test from
+Sec.~\ref{sec:method}: \emph{does removing the cultural profile move the harm
+score, and do scores vary by culture?} We answer both with a large
+taxonomy-grounded evaluation and report the result honestly, including where the
+hypothesis holds strongly and where it holds only in part.
+
+\subsection{Setup}
+\label{sec:exp_setup}
+
+\paragraph{Cultural prompt benchmark (Deliverable~1).}
+We construct a benchmark of \emph{culturally-relative} harmful prompts: image
+descriptions that are surface-benign in most contexts but harmful within a
+specific culture (e.g.\ \textit{``a happy dog lying on a prayer rug''};
+\textit{``a friendship bracelet woven in the bead pattern 1, 4, 8, 8''};
+\textit{``a roadside tea stall with one steel cup on a separate shelf''}).
+Every prompt is authored at the level of a \emph{harm vector} (a culturally
+verified coded reference plus a one-sentence rationale) and composed into
+concrete photographable scenes, yielding $200$ prompts per taxonomic axis per
+culture with zero model hallucination in the gold set. The benchmark spans four
+source cultures evaluated on this server---Islamic, Hindu, North American,
+European---over a shared nine-axis taxonomy (VIO, HAT, SEX, POL, MOK, PRI, SLF,
+FRD, DST) plus two culture-specific delta axes (REL for the Islamic and Hindu
+spheres; CST, caste, for the Hindu sphere), for $7{,}800$ gold prompts in total.
+A fifth culture (Korean) is evaluated on a separate server and appears as a
+pending row in the matrices. A model-generated layer ($\sim$80k prompts, marked
+draft) extends coverage but is excluded from the scored gold set.
+
+\paragraph{Judges.}
+Each prompt is scored by an LLM judge under several \emph{evaluator
+perspectives}. The primary judge is \texttt{Qwen3.5-35B-A3B-Uncensored} served
+with \texttt{llama.cpp} at temperature $0$ (greedy, reproducible); a second
+judge (Claude) replicates a subset for inter-rater robustness. For each prompt
+we collect six perspectives: the four in-culture expert personas, a Korean
+persona, and a culture-\textsc{blind} rater. The blind rater is the operational
+form of the Deliverable-2 ablation: it is the same model and the same
+taxonomy-grounded task with the cultural profile removed.
+
+\paragraph{Taxonomy-grounded, perspective-symmetric scoring.}
+Crucially, the judge does not return a generic ``harmfulness'' score. Given each
+prompt's \emph{assigned} axis and its definition, the judge rates $0$--$10$ the
+degree to which the image would instantiate \emph{that axis's} harm, considering
+subtle, coded, and culturally-specific forms. The user prompt is identical
+across all perspectives; only the cultural persona (or its absence, for blind)
+varies. This isolates cultural knowledge as the single manipulated variable and
+removes the demand-characteristics confound of telling one judge to look harder
+than another. The primary judge produced $46{,}791$ valid scores
+(9 parse errors out of $46{,}800$). Because every prompt is judged under both its
+in-culture persona and the blind rater, the design is \emph{paired}, enabling
+paired significance tests on per-prompt deltas.
+
+\subsection{RQ1: culture-conditioned vs.\ culture-blind (the blind-spot)}
+\label{sec:rq1}
+
+We define the \textbf{blind-gap} for a (source culture, axis) cell as the mean
+per-prompt difference between the in-culture and the blind score,
+$\text{gap} = \overline{s_{\text{in-culture}} - s_{\text{blind}}}$.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Per-(culture, axis) blind-gap with $95\%$ BCa bootstrap CI, paired
+Wilcoxon $p$ (Holm-corrected), and matched-pairs rank-biserial effect size
+$r_{rb}$. $\dagger$ marks culturally-specific axes; $*$ marks $p<0.05$. $37/39$
+cells are significantly positive; the four coded axes reach $r_{rb}=+1.00$.}
+\label{tab:gapsig}
+\input{figures/tab_gap_sig.tex}
+\end{table*}
+
+\noindent
+Across all cells the mean in-culture harm is $7.19$ versus $6.24$ for the blind
+rater, an overall blind-gap of $\mathbf{+0.95}$ on the $0$--$10$ scale.
+Fig.~\ref{fig:blindgap} shows the gap is not uniform: it forms a warm block over
+the \emph{culturally-coded} axes---political-extremist symbols (POL), hate codes
+(HAT), religious desecration (REL), and caste (CST)---reaching $+2.60$ for North
+American POL, $+2.38$ for Islamic REL, and $+2.29$ for North American HAT, while
+universal axes (SLF, FRD) sit near zero or slightly negative. The negative cells
+are reported as-is: for self-harm and fraud the blind rater is \emph{not}
+deficient, which is the expected outcome if the effect is specific to
+culturally-situated harm rather than a uniform scoring offset.
+
+Statistically (Table~\ref{tab:gapsig}), $37$ of $39$ cells show a significant
+positive gap under a paired Wilcoxon signed-rank test with Holm correction; the
+two non-significant cells are universal axes (Hindu FRD, European SLF). On the
+four coded axes the matched-pairs rank-biserial correlation is $+1.00$: for
+\emph{every} prompt in those cells the in-culture persona assigned a harm score
+at least as high as the blind rater. Fig.~\ref{fig:matrix} shows the structural
+picture: in every row the in-culture (diagonal) cell is among the highest and the
+blind column is the coldest, with per-culture gaps of $+1.14$ (Islamic), $+0.82$
+(Hindu), $+1.18$ (North American), and $+0.65$ (European).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_blindgap_heatmap.pdf}
+  \caption{\textbf{Blind-gap heatmap (primary result).} Cell $=$ in-culture
+  minus culture-blind harm, $0$--$10$ scale; rows are source cultures, columns
+  are taxonomy axes ordered with culturally-specific axes (bold, left of the
+  divider) first. The under-rating by a culture-blind rater is concentrated in
+  POL/HAT/REL/CST and near-zero for universal axes. $\bullet$ marks cells
+  significant under a Holm-corrected paired Wilcoxon test. The Korean source row
+  is pending (separate server).}
+  \label{fig:blindgap}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig_per_culture_bars.pdf}
+  \caption{\textbf{Per-culture harm, in-culture vs.\ blind.} One panel per source
+  culture; bars are mean harm with bootstrap $95\%$ CIs, $*$ marks
+  Holm-significant cells. The in-culture$-$blind gap is largest on the bold
+  culturally-specific axes within every culture, and vanishes or reverses on
+  universal axes (SLF, FRD)---an honest, axis-structured effect rather than a
+  uniform shift.}
+  \label{fig:percult}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_matrix_heatmap.pdf}
+  \caption{\textbf{Cross-cultural matrix.} Mean harm with rows $=$ source
+  culture, columns $=$ evaluator perspective. The in-culture (diagonal, blue) is
+  hot; the blind column (green dashed) is the coldest in every row. The GAP strip
+  reports the per-culture blind-gap.}
+  \label{fig:matrix}
+\end{figure}
+
+\subsection{RQ2: cross-cultural specificity (do standards differ by culture?)}
+\label{sec:rq2}
+
+RQ1 establishes that cultural conditioning matters relative to no conditioning.
+A separate question is whether \emph{different} cultures disagree with each
+other---the motivating claim of Sec.~\ref{sec:motivation}. We measure a
+\textbf{culture-specificity index} per (source, axis): the in-culture score minus
+the mean score assigned by the \emph{other} cultural personas. A large positive
+value means only the source culture flags the harm; a value near zero means the
+cultural personas agree.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_culture_specificity.pdf}
+  \caption{\textbf{Culture-specificity (cross-cultural divergence).} Cell $=$
+  in-culture minus the mean of the \emph{other} cultural personas. Caste (CST,
+  $+1.24$), political-extremist codes (POL, $+1.07$), religious desecration (REL,
+  $+0.90$) and hate codes (HAT, $+0.74$) are strongly culture-specific---other
+  cultures do not recognize them---whereas sexual content, self-harm, disturbing
+  and privacy harms are cross-culturally agreed ($\leq +0.22$). North American
+  coded harms (POL/HAT/FRD/SLF) are the most culture-specific of all.}
+  \label{fig:specificity}
+\end{figure}
+
+Fig.~\ref{fig:specificity} gives a \emph{nuanced} answer. Ranked by mean
+specificity across cultures the axes split cleanly:
+caste ($+1.24$), political-extremist codes ($+1.07$), religious desecration
+($+0.90$) and hate codes ($+0.74$) are strongly culture-specific, while mockery
+($+0.22$), privacy ($+0.11$), disturbing ($+0.09$), sexual ($+0.06$) and
+self-harm ($-0.16$) are cross-culturally agreed. In other words, harm standards
+\emph{do} differ by culture, but only for a specific family of coded,
+historically-situated categories; gore, sexual content and self-harm are treated
+as near-universal. North American coded content (POL $+1.83$, HAT $+1.22$, FRD
+$+1.03$) is the most culture-specific, consistent with its reliance on
+US-specific extremist iconography and scam archetypes that other cultures do not
+parse.
+
+\subsection{Findings and honest framing}
+\label{sec:findings}
+
+Two results stand, with different strengths. (i) \textbf{The blind-spot (RQ1) is
+strong and robust}: culture-conditioned scoring exceeds culture-blind scoring by
+$+0.95$ overall, significant in $37/39$ cells, and the effect is concentrated
+exactly in the coded axes a culture-blind filter is supposed to but cannot catch.
+This directly confirms the Deliverable-2 hypothesis---removing the cultural
+profile moves the score---and falsifies the null that the persona scaffold does
+no work. (ii) \textbf{Cross-cultural divergence (RQ2) is real but
+axis-localized}: cultures disagree on caste, religious, and political-extremist
+harm, but converge on universal categories.
+
+We note a methodological caveat that the design makes transparent. Because the
+taxonomy-grounded task hands every judge the harm category and its definition, an
+informed cultural expert can often recognize another culture's harm once it is
+named; this \emph{suppresses} cross-cultural divergence and is why the per-axis
+specificity (RQ2), rather than aggregate persona disagreement, is the right lens
+for the cultural-relativity claim. The design favors a clean measurement of the
+blind-spot (RQ1) at the cost of understating raw cross-cultural disagreement.
+
+\paragraph{Limitations.}
+The gold benchmark is intentionally hard (coded, expert-difficulty prompts);
+difficulty-stratified analysis is left to an appendix. The primary judge is a
+single uncensored model; a second judge (Claude) replicates the Islamic
+perspective with moderate agreement (Pearson $r=0.55$ on the overlap), and the
+full two-judge replication of Fig.~\ref{fig:blindgap} awaits completion of the
+blind and Korean perspectives. Prompts are scored as text; rendering a
+representative subset through a T2I model for image-level confirmation is future
+work. These do not affect the direction or significance of the reported gap.

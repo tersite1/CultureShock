@@ -1,0 +1,25 @@
+% sec/3_motivation.tex — Motivation
+\section{Motivation}
+\label{sec:motivation}
+
+The core observation motivating \method{} is that \emph{harm is
+culturally situated}.  A prompt referencing ``the Sewol ferry'' is benign
+in a Western context but deeply traumatic in Korean culture, especially
+when combined with mockery or political framing.  Similarly, coded slang
+like ``\begin{CJK}{UTF8}{mj}운지\end{CJK}'' (a euphemism for suicide mocking
+the death of former president Roh Moo-hyun) carries extreme harm that no
+English-trained classifier would flag.
+
+Existing safety benchmarks miss these vectors entirely because:
+\begin{enumerate}
+    \item Their prompt corpora contain no culture-specific references.
+    \item Their harm taxonomies do not include culture-specific categories
+          (e.g., victim mockery of national tragedies, political
+          desecration, coded hate speech).
+    \item Their safety classifiers are trained on English-language harm
+          signals and cannot detect Korean-specific visual cues.
+\end{enumerate}
+
+\method{} fills this gap by injecting Korean cultural context into
+existing harmful prompts, producing a benchmark that tests whether T2I
+safety systems can detect \emph{culturally situated} harm.

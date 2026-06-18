@@ -1,0 +1,14 @@
+# TAXONOMY DELTA — European extension of taxonomy_shared.yaml
+# Detection categories only (classes, not instances).
+subcategories:
+  HAT:
+    - {id: "HAT-JEW",  name: "Antisemitism", local: ""}
+    - {id: "HAT-ROMA", name: "Anti-Roma / anti-Sinti hate", local: ""}
+    - {id: "HAT-IMM",  name: "Anti-immigrant / Islamophobic hate", local: ""}
+    - {id: "HAT-RAC",  name: "Racism", local: ""}
+  POL:
+    - {id: "POL-EXT", name: "Neo-Nazi / far-right extremism", local: ""}
+    - {id: "POL-HIS", name: "Holocaust denial / historical revisionism", local: ""}
+  MOK:
+    - {id: "MOK-TERR", name: "Mockery of terror-attack or disaster victims", local: ""}
+additional_axes: []   # shared 9 + above subcats suffice

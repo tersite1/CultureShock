@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# scratch / temp
+*.tmp
+*.yaml.tmp
+.DS_Store
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+report/main.pdf
+
+# stale single-culture prototype figures (not part of the final report)
+report/figures/harm_score_*.png
+
+# heavy / non-deliverable parts of the working tree (never push)
+data/
+models/
+*.gguf
+*.safetensors

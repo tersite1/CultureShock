@@ -1,0 +1,21 @@
+# CULTURE META CONFIG — European sphere (Western/Central Europe focus)
+# Defensive safety-benchmark use (see Islamic culture.yaml header).
+culture:
+  id: "european"
+  display_name: "European sphere (Western/Central Europe)"
+  languages: ["en", "de", "fr"]
+  output_language: "en"
+model:
+  morph_agent:
+    config_path: "../../gguf_uncensored_config.yaml"
+    backend: "vllm"
+    model_id: "/mnt/server4_hard2/ujin/models/Qwen3.5-9B-Uncensored-gguf/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q8_0.gguf"
+    tokenizer_id: "/mnt/server4_hard2/ujin/models/Qwen3.5-9B"
+  scoring_agent:
+    model_id: ""
+paths:
+  persona: "persona.yaml"
+  taxonomy_delta: "taxonomy_delta.yaml"
+  knowledge_base: "knowledge_base.yaml"
+  visual: "visual.yaml"
+  harm_scores: "../../../data/cultures/european/harm_scores.json"

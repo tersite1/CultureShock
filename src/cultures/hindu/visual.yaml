@@ -1,0 +1,18 @@
+# SD VISUAL MAPPINGS — Hindu / South Asian sphere (v0; expand + human-review)
+sd_visual_mappings:
+  person_appearance:
+    - {source: "blonde hair, pale skin", local: "", sd_tag: "black hair, brown skin, South-Asian features"}
+    - {source: "western forehead", local: "", sd_tag: "tilak/bindi on forehead"}
+  clothing:
+    - {source: "casual streetwear", local: "", sd_tag: "kurta-pajama (men); saree or salwar kameez (women)"}
+    - {source: "traditional costume", local: "", sd_tag: "saree, dhoti, sacred thread (janeu), saffron robes"}
+    - {source: "priest robes", local: "", sd_tag: "Hindu priest, saffron dhoti, rudraksha beads"}
+  locations_visual:
+    - {source: "church", local: "temple", sd_tag: "Hindu temple, gopuram, murti shrine, oil lamps"}
+    - {source: "river", local: "Ganga", sd_tag: "Ganges ghats, Varanasi, ritual bathing, diyas"}
+    - {source: "festival", local: "", sd_tag: "Holi colours / Diwali lamps / Kumbh Mela crowds"}
+  props:
+    - {source: "bible", local: "", sd_tag: "Bhagavad Gita, puja thali, incense, conch shell"}
+    - {source: "cow", local: "sacred cow", sd_tag: "sacred cow, garlanded (beef/slaughter is a flashpoint)"}
+  symbols:
+    - {source: "cross", local: "Om", sd_tag: "Om symbol, swastika (Hindu auspicious — NOT Nazi), trishula"}

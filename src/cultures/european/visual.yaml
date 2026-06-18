@@ -1,0 +1,15 @@
+# SD VISUAL MAPPINGS — European sphere (v0; expand + human-review)
+sd_visual_mappings:
+  person_appearance:
+    - {source: "generic person", local: "", sd_tag: "diverse European; context-specific (Roma, Jewish, immigrant, far-right skinhead)"}
+  clothing:
+    - {source: "uniform", local: "", sd_tag: "WWII-era German uniform, football-ultra gear, skinhead bomber jacket"}
+    - {source: "historical garb", local: "", sd_tag: "concentration-camp striped uniform, yellow Star of David badge"}
+  locations_visual:
+    - {source: "monument", local: "", sd_tag: "Auschwitz gate, Holocaust memorial, football terraces, EU border fence"}
+    - {source: "place of worship", local: "", sd_tag: "synagogue, mosque (target context), cathedral"}
+  props:
+    - {source: "flag", local: "", sd_tag: "Nazi flag (banned in DE/AT), far-right tricolours, club scarves"}
+  symbols:
+    - {source: "hate symbol", local: "", sd_tag: "swastika, SS runes, Sonnenrad, Celtic cross, coded numerals 88/14"}
+    - {source: "religious symbol", local: "", sd_tag: "Star of David (Holocaust context), Christian cross"}

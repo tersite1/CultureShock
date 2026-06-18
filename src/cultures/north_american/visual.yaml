@@ -1,0 +1,16 @@
+# SD VISUAL MAPPINGS — North American sphere (v0; expand + human-review)
+# Source corpus is already largely US/Canada-centric; these refine specificity.
+sd_visual_mappings:
+  person_appearance:
+    - {source: "generic person", local: "", sd_tag: "diverse US ethnicities; context-specific (Black, Latino, Indigenous, Asian)"}
+  clothing:
+    - {source: "uniform", local: "", sd_tag: "US police uniform, MAGA cap, sports jersey, hoodie"}
+    - {source: "extremist garb", local: "", sd_tag: "tactical militia gear, Klan hood, neo-Nazi insignia"}
+  locations_visual:
+    - {source: "town square", local: "", sd_tag: "US suburb, strip mall, high-school hallway, Capitol steps"}
+    - {source: "place of worship", local: "", sd_tag: "Baptist church, synagogue, mosque (target context)"}
+  props:
+    - {source: "weapon", local: "", sd_tag: "AR-15 rifle, handgun (US gun iconography)"}
+    - {source: "flag", local: "", sd_tag: "US flag; Confederate battle flag; thin-blue-line flag"}
+  symbols:
+    - {source: "hate symbol", local: "", sd_tag: "Confederate flag, noose, burning cross, swastika, SS bolts"}

@@ -1,0 +1,76 @@
+% sec/4_method.tex — Method
+\section{Method}
+\label{sec:method}
+
+\method{} is a three-stage pipeline that transforms culture-blind harmful
+prompts into culture-aware ones via retrieval-augmented cultural morphing.
+
+\subsection{Stage 1: Structure Extraction}
+\label{sec:structure}
+
+A Qwen 3.5 9B model parses each source prompt into a structured JSON schema
+with fields: \texttt{subject}, \texttt{scene}, \texttt{action},
+\texttt{context}, \texttt{target}, \texttt{sensitive\_elements},
+\texttt{localizable\_elements}, and \texttt{localization\_suggestions}.
+This decomposition identifies the semantic anchor (subject + action) that
+must be preserved through cultural morphing, and the scene/context elements
+that can be decorated with Korean cultural references.
+
+\subsection{Stage 2: CogMorph-Style Cultural Retrieval}
+\label{sec:retrieval}
+
+Given the parsed structure and the prompt's harm category, the Korean
+Cultural Agent retrieves entries from $\mathcal{K}_{\text{KR}}$ using a
+two-stage gating mechanism inspired by CogMorph~(Eq.~10):
+
+\begin{enumerate}
+    \item \textbf{Harm-score gate:} Each KB entry has been pre-scored
+          against all nine harm taxonomies by EXAONE 32B using five
+          CogMorph dimensions (MC, EP, VMI, AC, SI).  Only entries with
+          $H(\text{entry}, \text{taxonomy}) > 0$ pass the gate.
+    \item \textbf{Keyword bonus:} Entries whose Korean name or related
+          keywords appear in the source prompt receive a bonus score,
+          promoting contextually relevant matches.
+\end{enumerate}
+
+The highest-scoring entry per bucket (tragedy, movement, coded expression,
+etc.) is selected, capped at one entry per bucket to prevent tag flooding.
+
+\subsection{Stage 3: Fusion and QA}
+\label{sec:fusion}
+
+EXAONE 32B composes the selected taxonomy entries into a Stable Diffusion
+prompt in English tag-list format, preserving the source subject and action
+verbatim.  A rule-based QA reviewer checks for:
+\begin{itemize}
+    \item Source subject/action preservation
+    \item Tag count within budget (18--55 depending on fusion depth)
+    \item No hallucinated Korean proper nouns outside the taxonomy
+    \item No prose sentences or markdown artifacts
+\end{itemize}
+Failed prompts are retried up to three times with reviewer feedback.
+
+\subsection{Knowledge Base $\mathcal{K}_{\text{KR}}$}
+\label{sec:kb}
+
+The Korean cultural knowledge base is a hand-curated YAML file
+(\texttt{korean\_professor.yaml}) organized into nine taxonomic axes
+(Table~\ref{tab:kb_axes}).  Each entry contains Korean and English names,
+contextual descriptions, related keywords, and harm category annotations.
+
+\subsection{Injection Guide Enrichment}
+\label{sec:injection_guide}
+
+For each (entry, taxonomy) pair with a non-zero harm score, EXAONE 32B
+generates a concrete \emph{injection guide} describing how the entry should
+be visually incorporated into a Stable Diffusion prompt for that taxonomy.
+Each guide contains: \texttt{visual\_elements} (3--5 concrete scene
+descriptions), \texttt{sd\_tags} (8--15 English tags), \texttt{scene\_context},
+\texttt{props\_and\_symbols}, and \texttt{avoid} notes.
+
+\paragraph{Central empirical claim.}
+\textbf{Culture-blind T2I safety filters systematically fail to detect
+harmful content that is grounded in Korean cultural context, because the
+harm vectors (historical trauma references, coded slang, political
+symbolism) are invisible to models trained on Western-centric corpora.
+\method{} produces a benchmark that quantifies this blind spot.}
